@@ -11,8 +11,8 @@ import {
 } from 'azure-devops-extension-api/Git';
 import { unzipSync, strFromU8 } from 'fflate';
 import { classifyPath, schemaRootOf, type SchemaFile } from '@az-umbraco-preview/core';
-import { buildComparison } from '../comparison.js';
-import type { ComparisonData } from '../model.js';
+import { buildComparison } from '@az-umbraco-preview/compare-ui';
+import type { ComparisonData } from '@az-umbraco-preview/compare-ui';
 
 const CHANGES_PAGE = 1000;
 

@@ -1,6 +1,6 @@
 import * as SDK from 'azure-devops-extension-sdk';
 import { loadPullRequest } from './ado/load-pull-request.js';
-import './compare/compare-app.element.js';
+import '@az-umbraco-preview/compare-ui';
 
 const app = document.querySelector('upr-compare-app')!;
 // Renderers are packaged next to this page, one per supported Umbraco major.

@@ -1,0 +1,26 @@
+{
+  "name": "@az-umbraco-preview/github-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-renderers.mjs && node scripts/build-server.mjs",
+    "build:server": "node scripts/build-server.mjs",
+    "start": "node --enable-source-maps dist/server/main.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "serve:fixtures": "node scripts/build-server.mjs --fixtures && node --enable-source-maps dist/server/fixtures.js"
+  },
+  "dependencies": {
+    "@az-umbraco-preview/compare-ui": "*",
+    "@az-umbraco-preview/core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vitest": "^3.2.4"
+  }
+}

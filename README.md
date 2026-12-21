@@ -1,15 +1,19 @@
 # Umbraco PR Preview
 
-An Azure DevOps extension that adds an **Umbraco** tab to pull requests. Changed **uSync** and **Umbraco Deploy** schema files (data types, document/element/media/member types) are rendered using the real Umbraco backoffice property editors. The target branch and the pull request appear side by side, with added, removed and changed tabs, groups, properties and configuration highlighted. A raw diff toggle shows the source files.
+Previews Umbraco schema changes in pull requests, as an **Azure DevOps extension** (an **Umbraco** tab on pull requests) or a **GitHub App** (an **Umbraco preview** check whose *Details* link opens the same view; see [packages/github-app](packages/github-app/README.md)). Changed **uSync** and **Umbraco Deploy** schema files (data types, document/element/media/member types) are rendered using the real Umbraco backoffice property editors. The target branch and the pull request appear side by side, with added, removed and changed tabs, groups, properties and configuration highlighted. A raw diff toggle shows the source files.
 
 Supports Umbraco **17** and **18**.
 
 ## How it works
 
 ```
-Azure DevOps PR tab (packages/ado-extension, Lit, no backoffice code)
+Azure DevOps PR tab (packages/ado-extension)
   ├─ GitRestClient: PR → last iteration → changed paths → schema roots
-  ├─ getItems + getBlobsZip: whole schema folder at merge-base and PR head (2 requests per side)
+  └─ getItems + getBlobsZip: whole schema folder at merge-base and PR head (2 requests per side)
+GitHub App (packages/github-app)
+  ├─ webhook → check run with a change summary, Details link → hosted preview page
+  └─ REST API with the viewer's token: changed files → merge base → trees/blobs of each schema folder
+Compare shell (packages/compare-ui, Lit, no backoffice code), used by both
   ├─ core: parse uSync/Deploy → normalised snapshot → semantic diff
   └─ two iframes (base | head) of renderer-v17 or renderer-v18, driven by postMessage
 renderers/vXX (one Vite app per Umbraco major, own node_modules)
@@ -21,9 +25,11 @@ renderers/vXX (one Vite app per Umbraco major, own node_modules)
 | Path | What |
 |---|---|
 | `packages/core` | Parsers (uSync XML, Deploy `.uda`), normalised model, semantic diff, editor layout (tabs/groups/compositions), Management API mapping, version detection. Pure TS, unit tested. |
+| `packages/compare-ui` | The side-by-side compare shell (entity list, renderer iframes, raw diff) and `buildComparison`, shared by both hosts. No backoffice code. |
+| `packages/github-app` | GitHub App: webhook server that posts a check run summary, OAuth sign-in, and the hosted preview page. See its [README](packages/github-app/README.md). |
 | `packages/renderer-shared` | Lit host, mock API, preview views, postMessage protocol, dev harness, shared Vite config. Consumed as source by each renderer. |
 | `renderers/v17`, `renderers/v18` | Thin Vite apps pinning `@umbraco-cms/backoffice` and its peers. **Not** npm workspaces, so each gets its own isolated `node_modules`. |
-| `packages/ado-extension` | Extension manifest, PR tab page, compare shell, ADO loader, packaging. |
+| `packages/ado-extension` | Extension manifest, PR tab page, ADO loader, packaging. |
 | `fixtures` | Synthetic uSync and Deploy schemas (`base` / `head`). `make-head.py` regenerates `head` from `base`. |
 | `scripts` | `pin-backoffice-peers.mjs` (pin peers to Umbraco's lockfile) and `smoke.mjs` (headless screenshot check). |
 
@@ -52,7 +58,7 @@ cd packages/ado-extension && npx vite                     # http://localhost:518
 
 The shell harness points at *built* renderers (`npm run preview`, ports 5172/5173). Two iframes of unbundled dev modules exhaust the browser's connection budget.
 
-### Packaging
+### Packaging (Azure DevOps)
 
 1. Set `publisher` in `packages/ado-extension/vss-extension.json` to your Marketplace publisher id.
 2. Build and package:
@@ -70,6 +76,10 @@ The shell harness points at *built* renderers (`npm run preview`, ports 5172/517
 4. Install it in the organisation. Open a PR that touches `uSync/v*/…` or `umbraco/Deploy/Revision/*.uda` and select the **Umbraco** tab.
 
 `npm run package:dev -w packages/ado-extension` builds a side-by-side "(dev)" variant with a different extension id.
+
+### GitHub App
+
+See [packages/github-app/README.md](packages/github-app/README.md) for registering the App, configuring and hosting the server, and a local fixtures harness that needs no App.
 
 ## Upgrading Umbraco versions
 
