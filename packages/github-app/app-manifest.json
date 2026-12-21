@@ -1,0 +1,16 @@
+{
+  "name": "Umbraco PR Preview",
+  "url": "https://umbraco-preview.example.com",
+  "description": "Previews changed uSync and Umbraco Deploy data types and document types in the real Umbraco backoffice editors, side by side with the target branch.",
+  "public": false,
+  "hook_attributes": { "url": "https://umbraco-preview.example.com/api/webhook", "active": true },
+  "callback_urls": ["https://umbraco-preview.example.com/auth/callback"],
+  "request_oauth_on_install": false,
+  "default_permissions": {
+    "checks": "write",
+    "contents": "read",
+    "metadata": "read",
+    "pull_requests": "read"
+  },
+  "default_events": ["pull_request", "check_run", "check_suite"]
+}

@@ -11,7 +11,8 @@
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present && npm run typecheck --prefix renderers/v17 && npm run typecheck --prefix renderers/v18",
     "build:renderers": "npm run build --prefix renderers/v17 && npm run build --prefix renderers/v18",
-    "package": "npm run build:renderers && npm run package -w packages/ado-extension"
+    "package": "npm run build:renderers && npm run package -w packages/ado-extension",
+    "build:github-app": "npm run build:renderers && npm run build -w packages/github-app"
   },
   "engines": {
     "node": ">=22"

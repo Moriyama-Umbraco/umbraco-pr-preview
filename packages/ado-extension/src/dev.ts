@@ -1,7 +1,6 @@
 /** Local harness: the compare shell over the synthetic fixtures, with renderers from their Vite dev servers. */
 import type { SchemaFile } from '@az-umbraco-preview/core';
-import { buildComparison } from './comparison.js';
-import './compare/compare-app.element.js';
+import { buildComparison } from '@az-umbraco-preview/compare-ui';
 
 const raw = import.meta.glob('../../../fixtures/{usync,deploy}/{base,head}/**/*.{config,uda}', {
 	query: '?raw',

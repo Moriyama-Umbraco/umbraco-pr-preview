@@ -6,3 +6,4 @@ storybook-static/
 fixtures/local/
 .cache/
 out/
+*.pem

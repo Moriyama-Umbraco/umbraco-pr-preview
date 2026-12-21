@@ -1,0 +1,22 @@
+{
+  "name": "@az-umbraco-preview/compare-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./comparison": "./src/comparison.ts",
+    "./model": "./src/model.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@az-umbraco-preview/core": "*",
+    "diff": "^9.0.0",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
